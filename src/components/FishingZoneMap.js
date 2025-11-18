@@ -44,7 +44,7 @@ const FishingZoneMap = () => {
 
   // Load land mask GeoJSON once
   useEffect(() => {
-    fetch('/land.geo.json')
+    fetch('/philippines.geojson')
       .then(res => res.json())
       .then(geojson => {
         console.log('Loaded land mask with', geojson.features.length, 'features');
@@ -543,10 +543,14 @@ const FishingZoneMap = () => {
         const map = mapInstanceRef.current;
         if (!map) return;
         // Load data from selected source
-        const dataUrl = useModelPredictions ? '/api/surface-data' : '/data.csv';
+        const dataUrl = useModelPredictions ? `${process.env.REACT_APP_API_URL}/api/surface-data` : '/data.csv';
   let { points } = await loadSurfaceData({ url: dataUrl });
-  // Coerce any missing/non-finite values to 0 after retrieving data
-  points = points.map(([lon, lat, value]) => [lon, lat, Number.isFinite(value) ? value : 0]);
+  
+  // Filter invalid coordinates and coerce values
+  points = points
+    .filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1]))
+    .map(([lon, lat, value]) => [lon, lat, Number.isFinite(value) ? value : 0]);
+
         if (cancelled || points.length === 0) return;
 
         // Use a fixed dataset-wide bounds computed once
@@ -560,6 +564,13 @@ const FishingZoneMap = () => {
             if (p[1] > maxLat) maxLat = p[1];
           }
           bounds = [minLon, minLat, maxLon, maxLat];
+          
+          // Validate bounds
+          if (!bounds.every(Number.isFinite)) {
+            console.warn('Invalid bounds derived from data:', bounds);
+            return;
+          }
+          
           staticBoundsRef.current = bounds;
         }
 
@@ -568,7 +579,7 @@ const FishingZoneMap = () => {
 
         // Thresholds based on data source
         const thresholds = useModelPredictions 
-          ? [0.05, 0.1, 0.15, 0.2, 0.3, 0.5]
+          ? [0.1, 0.15, 0.2, 0.3, 0.5, 0.7]
           : [1, 2, 3, 4, 5, 6];
         const vals = pts.map(p => p[2]);
         const min = Math.min(...vals);
@@ -596,7 +607,7 @@ const FishingZoneMap = () => {
               setLoadingProgress({ completed: totalN, total: totalN, active: false });
               resolve(d);
             } else if (d?.type === 'progress') {
-              setLoadingProgress(lp => ({ ...lp, completed: d.completed, total: d.total, active: true }));
+              setLoadingProgress(lp => ({ ...lp, completed: d.completed, total: d.total, active: true, text: d.text }));
             } else if (d?.error) {
               worker.removeEventListener('message', onMsg);
               setLoadingProgress({ completed: 0, total: 0, active: false });
@@ -604,7 +615,16 @@ const FishingZoneMap = () => {
             }
           };
           worker.addEventListener('message', onMsg);
-          worker.postMessage({ type: 'build', points: pts, bounds, gridSize: 128, thresholds, k: 4, power: 2 });
+          worker.postMessage({ 
+            type: 'build', 
+            points: pts, 
+            bounds, 
+            gridSize: 128, 
+            thresholds, 
+            k: 16, 
+            power: 2,
+            landGeoJson: landGeoJson // Pass land data to worker
+          });
         });
 
   if (cancelled) return;
@@ -637,54 +657,21 @@ const FishingZoneMap = () => {
         };
         const colorFor = (v) => bandColors[Math.min(bandIndexForValue(v), bandColors.length - 1)];
 
-        // Helper: check if a polygon is over land
-        const isOverLand = (latlngRings) => {
-          if (!landGeoJson) return false;
-          try {
-            // Convert to turf polygon (exterior ring only for simplicity)
-            const coords = latlngRings[0].map(([lat, lng]) => [lng, lat]);
-            if (coords.length < 4) return false; // need at least 3 points + closing point
-            if (coords[0][0] !== coords[coords.length-1][0] || coords[0][1] !== coords[coords.length-1][1]) {
-              coords.push(coords[0]); // close the ring
-            }
-            const poly = turf.polygon([coords]);
-            
-            // Check if polygon intersects with any land feature
-            for (const feature of landGeoJson.features) {
-              if (feature.geometry.type === 'Polygon' || feature.geometry.type === 'MultiPolygon') {
-                try {
-                  if (turf.booleanIntersects(poly, feature)) {
-                    return true;
-                  }
-                } catch (e) {
-                  // Skip invalid geometries
-                  continue;
-                }
-              }
-            }
-            return false;
-          } catch (e) {
-            console.warn('Land check failed for polygon:', e);
-            return false; // render if check fails
-          }
-        };
-
-        // Draw filled polygons (bands), skip those over land
+        // Draw filled polygons (bands)
+        // Worker has already filtered out land polygons
         const featuresSorted = [...contours.features].sort((a, b) => a.properties.value - b.properties.value);
-        let skippedCount = 0;
+        
         for (const feature of featuresSorted) {
           const level = feature.properties.value;
           const color = colorFor(level);
           for (const polygon of feature.geometry.coordinates) {
             // polygon is [outerRing, hole1, hole2, ...]
-            const latlngRings = polygon.map(ring => ring.map(([x, y]) => toLatLng(x, y)));
+            const latlngRings = polygon.map(ring => {
+              return ring.map(([x, y]) => toLatLng(x, y)).filter(p => p && Number.isFinite(p[0]) && Number.isFinite(p[1]));
+            }).filter(ring => ring.length >= 3);
             
-            // Skip if over land
-            if (isOverLand(latlngRings)) {
-              skippedCount++;
-              continue;
-            }
-            
+            if (latlngRings.length === 0) continue;
+
             L.polygon(latlngRings, {
               color: color,
               weight: 0.6,
@@ -694,10 +681,6 @@ const FishingZoneMap = () => {
               smoothFactor: 0.5,
             }).addTo(layerGroup);
           }
-        }
-        
-        if (skippedCount > 0) {
-          console.log(`Masked ${skippedCount} contour polygons over land`);
         }
 
         // Raw data points as small dots with hover tooltip
@@ -828,7 +811,7 @@ const FishingZoneMap = () => {
             marginBottom: 2,
             textShadow: '0 1px 2px #0008',
           }}>
-            {loadingProgress.completed} / {loadingProgress.total} points
+            {loadingProgress.text || `${loadingProgress.completed} / ${loadingProgress.total} points`}
           </div>
           <div style={{
             width: '100%',

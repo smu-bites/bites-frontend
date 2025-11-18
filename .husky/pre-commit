@@ -1,5 +1,5 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
-# Run backend tests before commit
-npx jest
+# Run frontend tests before commit
+npm test -- --watchAll=false

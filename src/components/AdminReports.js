@@ -20,7 +20,7 @@ function AdminReports() {
     setLoading(true);
     setError(null);
 
-    fetch(`http://127.0.0.1:5000/api/list_reports?page=${page}&pageSize=${pageSize}`, {
+    fetch(`${process.env.REACT_APP_API_URL}/api/list_reports?page=${page}&pageSize=${pageSize}`, {
         headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${token}`,
