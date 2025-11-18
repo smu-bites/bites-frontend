@@ -1,0 +1,195 @@
+.report-form-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(100vh - 70px);
+  background: #fafafd;
+  padding-bottom: 80px;
+}
+
+.report-form {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(76,77,216,0.08);
+  padding: 40px 32px 32px 32px;
+  margin: 40px 0;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.report-form h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 24px;
+  text-align: center;
+  color: #222;
+  letter-spacing: -1px;
+}
+
+.report-form .form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.report-form label {
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #222;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.report-form input[type="text"],
+.report-form input[type="datetime-local"],
+.report-form input[type="number"],
+.report-form textarea {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 16px;
+  background: #f4f4f4;
+  font-size: 1.1rem;
+  margin-bottom: 2px;
+  outline: none;
+  box-shadow: 0 1px 2px rgba(76,77,216,0.03);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.report-form input[type="text"]:focus,
+.report-form input[type="datetime-local"]:focus,
+.report-form input[type="number"]:focus,
+.report-form textarea:focus {
+  background: #fff;
+  box-shadow: 0 0 0 2px #7c5cff33;
+}
+
+.report-form textarea {
+  min-height: 56px;
+  resize: vertical;
+}
+
+.report-form input[type="file"] {
+  margin-bottom: 20px;
+}
+
+.report-form button[type="button"],
+.report-form button[type="submit"] {
+  width: 100%;
+  padding: 16px 0;
+  background: #5a4ffb;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-top: 18px;
+  margin-bottom: 0;
+  box-shadow: 0 2px 8px rgba(76,77,216,0.08);
+  transition: background 0.2s;
+}
+
+.report-form button[type="button"]:hover,
+.report-form button[type="submit"]:hover {
+  background: #4c4dd8;
+}
+
+.report-form .message {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 1rem;
+  color: #222;
+}
+
+.report-form .message.error {
+  color: #d32f2f;
+}
+
+.report-form .back-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .report-form-container {
+    min-height: calc(100vh - 60px);
+    padding-bottom: 70px;
+  }
+  .report-form {
+    padding: 18px 6px 18px 6px;
+    margin: 8px auto;
+    max-width: 99vw;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .report-form h2 {
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+  }
+  .report-form button[type="button"],
+  .report-form button[type="submit"] {
+    font-size: 1rem;
+    padding: 12px 0;
+    margin-top: 12px;
+  }
+}
+
+/* Add/replace in ReportForm.css */
+.report-form input[type="text"],
+.report-form input[type="datetime-local"],
+.report-form input[type="number"],
+.report-form textarea,
+.report-form button[type="button"],
+.report-form button[type="submit"] {
+  max-width: 85%;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+.file-upload-label {
+  max-width: 85%;
+  min-width: 220px;           /* Add this for minimum length */
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;                  /* Slightly increase gap between icon and text */
+  background: #f4f4f4;
+  border-radius: 16px;
+  padding: 10px 8px;         /* Increase horizontal padding */
+  font-size: 1.1rem;
+  color: #222;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 1px 2px rgba(76,77,216,0.03);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.file-upload-label:hover {
+  background: #eaeaea;
+}
+
+.file-chosen {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+  color: #5a4ffb;
+  font-size: 1rem;
+}

@@ -1,0 +1,450 @@
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  position: relative;
+  z-index: auto;
+}
+
+.app-header {
+  background-color: #4C4DD8;
+  color: white;
+  text-align: center;
+}
+
+.app-content {
+  overflow-y: auto;
+  z-index: 0;
+  height: 100%;
+}
+
+/* --- NAVBAR --- */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 70px;               /* fixed height */
+  border-top: 1px solid #ddd;
+  background-color: #ffffff;  /* white bar */
+}
+
+.tab {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #888;                /* inactive = gray */
+  transition: all 0.2s ease;
+  border-radius: 16px;
+  padding: 10px;
+}
+
+.tab svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tab.active {
+  background-color: #4f46e5;  /* purple background */
+  color: #fff;                /* white icon */
+}
+
+.tab:hover:not(.active) {
+  color: #4f46e5;             /* purple on hover */
+}
+
+/* --- Map container styles --- */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  min-height: 400px;
+}
+
+.leaflet-control-geocoder {
+  top: 20px !important;
+  left: 20px !important;
+}
+
+.leaflet-control-zoom {
+  top: 20px !important;
+  right: 20px !important;
+}
+
+.leaflet-control-custom {
+  right: 20px !important;
+}
+
+/* --- Login, Register styles --- */
+.auth-form {
+  margin: 40px auto;
+  padding: 40px;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  background: white;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.label {
+  margin-bottom: 40px;
+  font-size: 36px;
+}
+
+label {
+  display: block;
+  margin: 10px auto;
+  font-weight: bold;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  width: 95%;
+  padding: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  background-color: #4C4DD8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button[type="submit"]:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+.error {
+  margin-bottom: 10px;
+  color: red;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .tab-bar {
+    height: 60px;
+  }
+
+  .tab svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Floating button mode */
+.floating-button-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+.floating-button {
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: background-color 0.2s ease;
+  z-index: 2147483647;
+}
+
+.floating-button:hover {
+  background-color: #3730a3; /* darker purple */
+}
+
+.floating-button svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* --- Report Form styles --- */
+/* Make report form container fill available space and scroll on mobile */
+.report-form-container {
+  min-height: calc(100vh - 70px); /* subtract tab bar height */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding-bottom: 80px; /* space for tab bar and buttons */
+}
+
+/* --- Report Form styles (match Login/Register) --- */
+.report-form {
+  margin: 24px auto;
+  padding: 24px;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  background: white;
+  max-width: 400px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.report-form h2 {
+  margin-bottom: 40px;
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.report-form .form-group {
+  width: auto; /* Change width from 100% to auto */
+  display: flex;
+  flex-direction: column;
+}
+
+.report-form label {
+  display: block;
+  margin: 10px auto;
+  font-weight: bold;
+}
+
+.report-form input[type="datetime-local"],
+.report-form input[type="text"],
+.report-form input[type="number"],
+.report-form textarea {
+  width: 95%;
+  padding: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+  background: #fff;
+}
+
+.report-form input[type="file"] {
+  margin-bottom: 20px;
+}
+
+.report-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.report-form button[type="submit"],
+.report-form button[type="button"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  background-color: #4C4DD8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.report-form button[type="submit"]:disabled,
+.report-form button[type="button"]:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+.report-form button[type="submit"]:hover,
+.report-form button[type="button"]:hover {
+  background-color: #3730a3;
+}
+
+.report-form .message {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: -10px;
+  margin-bottom: 10px;
+  color: green;
+}
+
+.report-form .error {
+  color: red;
+}
+
+@media (max-width: 600px) {
+  .report-form-container {
+    min-height: calc(100vh - 60px); /* mobile tab bar height */
+    padding-bottom: 70px;
+  }
+  .report-form {
+    padding: 10px;
+    margin: 8px auto;
+    max-width: 95vw; /* Change max-width from 99vw to 95vw */
+    width: 100%; /* Ensure width is 100% */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  .report-form h2 {
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+  .report-form textarea {
+    min-height: 70px;
+  }
+  .report-form button[type="submit"],
+  .report-form button[type="button"] {
+    font-size: 15px;
+    padding: 10px 0;
+    margin-bottom: 12px;
+  }
+}
+
+/* --- Admin Reports styles --- */
+.admin-reports {
+  margin: 40px auto;
+  padding: 40px;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  background: white;
+  max-width: 600px;
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.admin-reports h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.report-meta {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.report-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  /* Remove flex, overflow, height */
+}
+
+.report-item {
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  min-height: 120px;
+  height: 152px; /* Fixed height for each card */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.report-item-time {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.report-item-description {
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.report-item-location {
+  font-size: 12px;
+  color: #666;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 20px;
+  flex-shrink: 0;
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding-bottom: 10px;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  background-color: #4C4DD8;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #3a3ac7;
+}
+
+.pagination button:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.loading-message,
+.error-message {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.error-message {
+  color: crimson;
+}
+
+@media (max-width: 600px) {
+  .admin-reports {
+    padding: 20px;
+    max-height: calc(100vh - 80px); /* Adjust for mobile tab bar */
+  }
+
+  .pagination {
+    gap: 0.5rem;
+    padding-bottom: 6px;
+  }
+}

@@ -1,0 +1,536 @@
+.finance-container {
+  padding: 20px 16px;
+  background: #f5f5f5;
+  min-height: calc(100vh - 70px);
+  height: calc(100vh - 70px);
+  padding-bottom: 100px;
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+
+.finance-account-header {
+  margin-bottom: 24px;
+}
+
+.account-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0 0 16px 0;
+}
+
+.account-tabs {
+  display: flex;
+  gap: 16px;
+}
+
+.account-tab {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #999;
+  padding: 0 0 8px 0;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.account-tab.active {
+  color: #000;
+  font-weight: 600;
+}
+
+.account-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #6366f1;
+}
+
+/* Wallet Section */
+.wallet-section {
+  margin-bottom: 24px;
+}
+
+.wallet-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #6366f1;
+  margin: 0 0 16px 0;
+}
+
+.wallet-card {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 20px;
+  padding: 24px;
+  color: white;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+  min-height: 200px;
+}
+
+.card-chip {
+  width: 48px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.card-contactless {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+.card-number {
+  font-size: 1.4rem;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+  font-family: 'Courier New', monospace;
+  font-weight: 300;
+}
+
+.card-footer {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.card-holder {
+  flex: 1;
+}
+
+.card-expiry {
+  flex-shrink: 0;
+}
+
+.card-label {
+  font-size: 0.65rem;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+
+.card-name, .card-date {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.card-logo {
+  margin-left: auto;
+}
+
+.mastercard-logo {
+  display: flex;
+  position: relative;
+  width: 40px;
+  height: 24px;
+}
+
+.circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.circle-red {
+  background: #eb001b;
+  left: 0;
+}
+
+.circle-orange {
+  background: #f79e1b;
+  right: 0;
+  mix-blend-mode: multiply;
+}
+
+/* Balance Card */
+.balance-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.balance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.balance-label {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.balance-growth {
+  background: #d1fae5;
+  color: #059669;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.balance-amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #000;
+}
+
+/* Quick Transfer */
+.quick-transfer-section {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.quick-transfer-title {
+  font-size: 1rem;
+  color: #666;
+  margin: 0 0 16px 0;
+  font-weight: 500;
+}
+
+.quick-transfer-contacts {
+  display: flex;
+  gap: 16px;
+}
+
+.contact-item {
+  flex-shrink: 0;
+}
+
+.contact-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.add-contact {
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  color: #6366f1;
+  cursor: pointer;
+}
+
+/* Request Loan Button */
+.request-loan-btn {
+  width: 100%;
+  padding: 16px;
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.request-loan-btn:hover {
+  background: #5558e3;
+}
+
+/* Loans Section */
+.loans-section,
+.transactions-section {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0 0 16px 0;
+}
+
+.loans-list,
+.transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.loan-item,
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 12px;
+}
+
+.loan-info,
+.transaction-info {
+  flex: 1;
+}
+
+.loan-purpose,
+.transaction-desc {
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 4px;
+}
+
+.loan-date,
+.transaction-date {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.loan-details {
+  text-align: right;
+}
+
+.loan-amount {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 4px;
+}
+
+.loan-status {
+  font-size: 0.85rem;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.loan-status.approved {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.loan-status.paid {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.transaction-icon {
+  width: 44px;
+  height: 44px;
+  background: #f3f4f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-right: 12px;
+}
+
+.transaction-amount {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.transaction-amount.positive {
+  color: #059669;
+}
+
+.transaction-amount.negative {
+  color: #dc2626;
+}
+
+/* Loan Request Form */
+.finance-detail-container {
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+
+.finance-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 16px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.finance-back-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.finance-detail-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+}
+
+.loan-request-form {
+  padding: 24px 16px;
+}
+
+.finance-form-group {
+  margin-bottom: 20px;
+}
+
+.finance-form-group label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 8px;
+}
+
+.finance-form-group input,
+.finance-form-group select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  background: white;
+}
+
+.finance-form-group input:focus,
+.finance-form-group select:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.loan-submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 24px;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.loan-submit-btn:hover {
+  background: #5558e3;
+}
+
+/* Success Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 24px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-icon {
+  width: 80px;
+  height: 80px;
+  background: #10b981;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 3rem;
+  color: white;
+  font-weight: bold;
+}
+
+.modal-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0 0 16px 0;
+}
+
+.modal-message {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.5;
+  margin: 0 0 32px 0;
+}
+
+.modal-btn {
+  width: 100%;
+  padding: 16px;
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal-btn:hover {
+  background: #5558e3;
+}
+
+@media (max-width: 600px) {
+  .account-title {
+    font-size: 1.5rem;
+  }
+  
+  .wallet-card {
+    padding: 20px;
+  }
+  
+  .card-number {
+    font-size: 1.2rem;
+  }
+  
+  .balance-amount {
+    font-size: 2rem;
+  }
+}
