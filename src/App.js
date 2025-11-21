@@ -56,6 +56,30 @@ function App() {
     return () => window.removeEventListener('navigateToReport', handleNavigation);
   }, []);
 
+  // PWA Install Prompt
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [showInstallBtn, setShowInstallBtn] = useState(false);
+
+  useEffect(() => {
+    const handler = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+      setShowInstallBtn(true);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      setDeferredPrompt(null);
+      setShowInstallBtn(false);
+    }
+  };
+
   const handleLogin = () => {
     setIsAuthenticated(true);
   };
@@ -92,6 +116,19 @@ function App() {
 
   const renderAppContent = () => (
     <div className="app-container">
+      {showInstallBtn && (
+        <div style={{
+          position: 'fixed', top: 0, left: 0, right: 0, zIndex: 9999,
+          background: '#3367D6', color: '#fff', padding: '10px',
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center'
+        }}>
+          <span>Install App for offline use</span>
+          <button onClick={handleInstallClick} style={{
+            background: '#fff', color: '#3367D6', border: 'none',
+            padding: '5px 10px', borderRadius: '4px', fontWeight: 'bold'
+          }}>Install</button>
+        </div>
+      )}
       <main className="app-content">
         {renderTabContent()}
       </main>
@@ -118,6 +155,12 @@ function App() {
             <Navigate to="/login" />
         }/>
       </Routes>
+      {showInstallBtn && (
+        <div className="install-prompt">
+          <p>Install this app for a better experience.</p>
+          <button onClick={handleInstallClick}>Install</button>
+        </div>
+      )}
     </Router>
   );
 }
