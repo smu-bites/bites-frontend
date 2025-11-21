@@ -62,6 +62,7 @@ function App() {
 
   useEffect(() => {
     const handler = (e) => {
+      console.log('PWA: beforeinstallprompt fired');
       e.preventDefault();
       setDeferredPrompt(e);
       setShowInstallBtn(true);

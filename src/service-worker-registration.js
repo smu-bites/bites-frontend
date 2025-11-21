@@ -10,8 +10,10 @@ export function register(config) {
 
     window.addEventListener('load', () => {
       const swUrl = `${process.env.PUBLIC_URL}/service-worker.js`;
+      console.log('PWA: Attempting to register service worker at', swUrl);
 
       navigator.serviceWorker.register(swUrl).then(registration => {
+        console.log('PWA: Service Worker registered with scope:', registration.scope);
         registration.onupdatefound = () => {
           const installingWorker = registration.installing;
           if (installingWorker == null) {

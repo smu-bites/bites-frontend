@@ -389,7 +389,8 @@ const FishingZoneMap = () => {
                 }
               };
               worker.addEventListener('message', onMsg);
-              worker.postMessage({ type: 'sample', lon: lng, lat, k: 4, power: 2 });
+              // Use k=16 to match the contour generation (ensures consistent values and passes directional checks)
+              worker.postMessage({ type: 'sample', lon: lng, lat, k: 16, power: 2 });
             });
           })(),
           fetchWeather(lat, lng)
@@ -402,7 +403,7 @@ const FishingZoneMap = () => {
           <div style="min-width:200px;">
             <b>${lat.toFixed(4)}, ${lng.toFixed(4)}</b><br/><br/>
             <b>Fishing Data</b><br/>
-            🎣 <b>Fishing hours (IDW):</b> ${v.toFixed(2)}<br/><br/>
+            🎣 <b>Fishing hours (IDW):</b> ${v.toFixed(3)}<br/><br/>
             <b>Live Weather</b><br/>
             🌡️ <b>Temperature:</b> ${weather?.temp ?? 'N/A'} °C<br/>
             💨 <b>Wind:</b> ${weather?.wind ?? 'N/A'} m/s<br/>
